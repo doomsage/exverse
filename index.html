@@ -33,7 +33,7 @@ label.l{display:block;text-align:left;font-size:12px;font-weight:800;color:var(-
 @keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-3deg)}60%{transform:translateX(6px) rotate(3deg)}}
 .bub{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%) scale(.8);background:#241f3d;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:12px;width:max-content;max-width:94%;opacity:0;transition:.18s;pointer-events:none;z-index:3}
 .bub.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
-.rib{position:absolute;left:50%;top:44%;transform:translate(-50%,0) rotate(-1.5deg);width:56%;text-align:center;font-weight:900;color:#4a2a14;white-space:nowrap;overflow:hidden;font-family:Georgia,serif}
+.rib{position:absolute;left:50%;top:44%;transform:translate(-50%,0) rotate(-1.5deg);width:60%;text-align:center;font-weight:900;color:#4a2a14;white-space:nowrap;overflow:hidden;font-family:Georgia,serif}
 .bug small.nm{display:block;font-size:13px;font-weight:800;word-break:break-word;margin-top:4px}
 .meter{height:6px;border-radius:6px;background:#f1edff;margin:8px 6px 6px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ffb84f,var(--a));width:0;transition:width .2s}
 .row{display:flex;gap:6px;margin-top:6px}
@@ -176,7 +176,7 @@ const crushed=b=>b.cs&&Date.now()-b.cs<HEAL_MS;
 function heal(){let ch=0;S.pen.forEach(b=>{if(b.cs&&Date.now()-b.cs>=HEAL_MS){b.cs=0;b.c=0;ch=1;B.put('pen',b.id,b)}});if(ch){save();if($('#pen-s').classList.contains('on'))render()}}
 function bugHTML(b,i){const it=ITEMS.find(x=>x.k==b.k),cr=crushed(b),c=b.c||0;
  const sx=1+c*.025,sy=1-c*.05;
- const ribbon=cr&&b.k==='toilet'?`<div class="rib" style="font-size:${Math.min(9,46/Math.max(5,b.n.length))}cqw">${esc(b.n.toUpperCase().slice(0,20))}</div>`:'';
+ const ribbon=cr&&b.k==='toilet'?`<div class="rib" style="font-size:${Math.min(11.5,60/Math.max(5,b.n.length))}cqw">${esc(b.n.toUpperCase().slice(0,20))}</div>`:'';
  const left=cr?Math.max(0,Math.ceil((HEAL_MS-(Date.now()-b.cs))/1000)):0;
  return `<div class="bug" data-i="${i}"><div class="stage" id="st${i}"><div class="bub" id="bb${i}"></div><img src="${cr?it.dead:it.img}" alt="" style="--sx:${cr?1:sx};--sy:${cr?1:sy};transform:scale(${cr?1:sx},${cr?1:sy})">${ribbon}</div>
  <small class="nm">${esc(b.n)}</small>
