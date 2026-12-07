@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EXVERSE - Own it. Crush it. Flex it.</title>
+<meta name="theme-color" content="#fff4f8">
+<style>
+:root{--a:#ff4f7b;--b:#7c5cff;--ink:#241f3d;--mut:#6e6a8a;--card:#fff;--line:#ebe6ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#fff4f8 0%,#f2eeff 45%,#e6f6ff 100%) fixed}
+header{padding:26px 18px 6px;text-align:center}
+h1{margin:0;font-size:36px;letter-spacing:5px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+header p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.tag{display:inline-block;margin-top:10px;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--b)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#ffffffee;backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:9;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:14px 4px;font-size:13px;font-weight:700}
+nav button.on{color:var(--a);box-shadow:inset 0 3px 0 var(--a)}
+section{display:none;max-width:780px;margin:0 auto;padding:14px}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center;box-shadow:0 10px 30px #7c5cff14}
+.card img{width:100%;max-width:230px;aspect-ratio:1;object-fit:contain;border-radius:16px;background:#fff}
+.card h3{margin:6px 0 2px}.card .p{color:var(--a);font-weight:900;font-size:22px}
+.card small{display:block;color:var(--mut);margin:4px 0 10px}
+input[type=text],input[type=number],textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fbfaff;color:var(--ink);font-size:16px;margin:6px 0;font-family:inherit}
+label.l{display:block;text-align:left;font-size:12px;font-weight:800;color:var(--mut);margin-top:8px;letter-spacing:.5px;text-transform:uppercase}
+.btn{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:15px;width:100%;margin-top:6px;box-shadow:0 8px 18px #ff4f7b33}
+.btn.alt{background:#fff;color:var(--b);border:1.5px solid var(--line);box-shadow:none}
+.note{font-size:12px;color:var(--mut);margin:12px 2px}
+#pen{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.bug{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;text-align:center;padding:10px 8px 12px;user-select:none;-webkit-user-select:none;touch-action:manipulation;box-shadow:0 10px 24px #7c5cff14}
+.stage{position:relative;container-type:inline-size;aspect-ratio:1}
+.stage img{width:100%;height:100%;object-fit:contain;transform-origin:50% 85%;transition:transform .12s}
+.stage img.hit{animation:sq .28s}
+@keyframes sq{0%{transform:scale(1,1)}40%{transform:scale(1.28,.55)}100%{transform:scale(var(--sx,1),var(--sy,1))}}
+.stage.shake img{animation:shk .5s}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-3deg)}60%{transform:translateX(6px) rotate(3deg)}}
+.bub{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%) scale(.8);background:#241f3d;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:12px;width:max-content;max-width:94%;opacity:0;transition:.18s;pointer-events:none;z-index:3}
+.bub.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.rib{position:absolute;left:50%;top:44%;transform:translate(-50%,0) rotate(-1.5deg);width:56%;text-align:center;font-weight:900;color:#4a2a14;white-space:nowrap;overflow:hidden;font-family:Georgia,serif}
+.bug small.nm{display:block;font-size:13px;font-weight:800;word-break:break-word;margin-top:4px}
+.meter{height:6px;border-radius:6px;background:#f1edff;margin:8px 6px 6px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#ffb84f,var(--a));width:0;transition:width .2s}
+.row{display:flex;gap:6px;margin-top:6px}
+.row button{flex:1;background:#f5f2ff;border:0;color:var(--b);border-radius:10px;padding:9px 6px;font-size:12px;font-weight:800}
+.row button.hot{background:var(--b);color:#fff}
+.state{font-size:11px;color:var(--mut);margin-top:4px}
+.stat{text-align:center;color:var(--mut);margin:6px 0 14px}.stat b{color:var(--a)}
+#prev{width:100%;height:150px;border-radius:18px;background:#05060f;position:relative;overflow:hidden;margin-bottom:8px}
+.star{position:absolute;border-radius:50%;border:0;padding:0;transform:translate(-50%,-50%);animation:tw 3s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.75}}
+#sky{position:relative;border-radius:22px;overflow:hidden;background:#02030a;box-shadow:0 14px 40px #0a0c2455;min-height:60vh}
+#sky .dust{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20px 30px,#fff9,transparent),radial-gradient(1px 1px at 90px 120px,#fff8,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fffc,transparent),radial-gradient(1px 1px at 230px 200px,#fff7,transparent),radial-gradient(1px 1px at 300px 90px,#fff9,transparent);background-size:340px 240px}
+#sky .rk{position:absolute;left:10px;color:#7f86b8;font-size:10px;letter-spacing:2px;font-weight:700}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#0b0e24;color:#fff;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px #000a;transform:translateY(110%);transition:.25s}
+.sheet.on{transform:none}
+.sheet h3{margin:0 0 10px;font-size:20px}.sheet .kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff18;font-size:14px}.sheet .kv span{color:#9aa0cc}
+.sheet .btn.alt{background:transparent;color:#ff8aa5;border-color:#ff8aa555}
+.sheet .x{position:absolute;right:14px;top:12px;background:none;border:0;color:#9aa0cc;font-size:26px}
+canvas{max-width:100%}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 14px}footer a{color:var(--b);text-decoration:none;letter-spacing:3px;font-weight:800}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-weight:700;z-index:60;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:#241f3d99;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal .card{max-width:340px;width:100%}
+.mine{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:8px;font-size:13px;gap:6px}
+.mine b{display:block}.mine .row{margin:0}.mine .row button{padding:8px 10px;flex:none}
+</style></head><body>
+<header><h1>EXVERSE</h1><p>Buy it. Keep it. Crush it. Flex the star.</p><div class="tag" id="wal"></div></header>
+
+<section id="shop" class="on">
+ <div class="grid" id="items"></div>
+ <p class="note">Name it after anyone who earned it. Your creatures and their names stay private. Nobody else can ever see them.</p>
+</section>
+<section id="pen-s">
+ <div class="stat">Crushed: <b id="sq">0</b> &nbsp;|&nbsp; Alive: <b id="al">0</b></div>
+ <div id="pen"></div>
+ <p class="note">Tap a creature to squeeze it. Squeeze hard enough and something happens. Do not worry: after a while everything heals on its own, or tap Restore to fix it instantly.</p>
+</section>
+<section id="planet">
+ <div class="card" style="text-align:left">
+  <div id="prev"></div>
+  <label class="l">Your display nickname (public)</label>
+  <input type="text" id="bn" maxlength="12" placeholder="Letters only, up to 12" autocapitalize="words" autocomplete="off">
+  <label class="l">Dedicated to (public nickname)</label>
+  <input type="text" id="dn" maxlength="12" placeholder="A nickname, letters only" autocapitalize="words" autocomplete="off">
+  <label class="l">Amount (INR)</label>
+  <input type="number" id="pamt" min="1499" step="100" value="1499" inputmode="numeric">
+  <small style="color:var(--mut)">Minimum ₹1499. The bigger the amount, the bigger and higher your star.</small>
+  <button class="btn" id="buyp">Buy star</button>
+ </div>
+ <p class="note">Your star goes into the public Universe. Only your nickname, the dedicated-to nickname, the date and the amount are shown. Use nicknames, never real full names. Anyone can report a star.</p>
+ <div id="mine"></div>
+</section>
+<section id="wallS"><div id="sky"></div><p class="note" id="emp"></p></section>
+
+<footer>For fun only. Digital items, no real person is involved. Built by <a href="https://doomsage.in">DOOMSAGE</a></footer>
+<nav><button data-v="shop" class="on">Shop</button><button data-v="pen-s">My Pen</button><button data-v="planet">Star</button><button data-v="wallS">Universe</button></nav>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"></div>
+<script src="firebase-config.js"></script>
+<script type="module">
+const ITEMS=[
+ {k:'roach',n:'Digital Cockroach',p:99,img:'7-exv-roach.jpg',dead:'1-exv-roach-dead.jpg'},
+ {k:'donkey',n:'Digital Donkey',p:299,img:'8-exv-donkey.jpg',dead:'2-exv-donkey-load.jpg'},
+ {k:'toilet',n:'Poop Toilet',p:499,img:'9-exv-toilet.jpg',dead:'3-exv-toilet-out.jpg'}];
+const SQ_MAX=8,HEAL_MS=120000,SQ_GAP=25000;
+const PLEAD={
+ roach:["Please, I have a family of 3,000!","Ow! I will pay rent, I promise!","Not the face!","I was just passing through!","My legs are going numb!","Tell my mother I tried!","I can feel my wings crunching!","Last words: I told you I was sorry..."],
+ donkey:["Heeeee-haw! Easy there!","I carry your baggage and this is my thanks?","My back already hurts!","I will work for carrots, stop!","Hee-haw! Union rules!","I am not your punching bag!","Okay okay, I surrender!","One more squeeze and I quit!"],
+ toilet:["Blub! Careful, I am full!","Pressure rising, this will not end well!","Hey, I am only a toilet!","Something is coming up...","Warning: overflow imminent!","I cannot hold it anymore!","Stand back, stand back!","Here it comes!"]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S=JSON.parse(localStorage.exv3||'{"pen":[],"planets":[],"orders":[],"nick":""}');
+const save=()=>localStorage.exv3=JSON.stringify(S);
+const HID=JSON.parse(localStorage.exvhid||'[]');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+const nick=v=>String(v||'').replace(/[^A-Za-z]/g,'').slice(0,12);
+const cap=s=>s?s[0].toUpperCase()+s.slice(1).toLowerCase():s;
+const fmt=n=>'₹'+Number(n).toLocaleString('en-IN');
+const dstr=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+
+// ---------- Backend (Firestore + Anonymous Auth) ----------
+const B={on:false,uid:null,universe:[],
+ async init(){const c=window.EXV_FIREBASE;if(!c)return;try{
+  const V='10.12.2',base=`https://www.gstatic.com/firebasejs/${V}/`;
+  const [{initializeApp},A,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+  const app=initializeApp(c);this.A=A;this.F=F;this.db=F.getFirestore(app);const au=A.getAuth(app);
+  const u=await new Promise((res,rej)=>{A.onAuthStateChanged(au,x=>x&&res(x));A.signInAnonymously(au).catch(rej)});
+  this.uid=u.uid;this.on=true;
+  const ref=n=>F.collection(this.db,'users',this.uid,n);
+  const [pen,pl,od]=await Promise.all(['pen','planets','orders'].map(n=>F.getDocs(ref(n))));
+  if(pen.size||pl.size||od.size){S.pen=pen.docs.map(d=>d.data()).sort((a,b)=>a.t-b.t);S.planets=pl.docs.map(d=>d.data());S.orders=od.docs.map(d=>d.data());save()}
+  F.onSnapshot(F.query(F.collection(this.db,'universe'),F.orderBy('a','desc'),F.limit(200)),snap=>{this.universe=snap.docs.map(d=>({id:d.id,...d.data(),t:d.data().t&&d.data().t.toMillis?d.data().t.toMillis():Date.now()}));drawSky()},e=>console.warn(e));
+ }catch(e){console.warn('backend off',e);this.on=false}},
+ async put(col,id,data){if(!this.on)return;try{await this.F.setDoc(this.F.doc(this.db,'users',this.uid,col,String(id)),data)}catch(e){console.warn(e)}},
+ async del(col,id){if(!this.on)return;try{await this.F.deleteDoc(this.F.doc(this.db,'users',this.uid,col,String(id)))}catch(e){console.warn(e)}},
+ async pub(p){if(!this.on)return;try{await this.F.setDoc(this.F.doc(this.db,'universe',String(p.id)),{n:p.bn,d:p.dn,a:p.a,uid:this.uid,t:this.F.serverTimestamp()})}catch(e){console.warn(e);toast('Could not publish to Universe')}},
+ async redo(p){if(!this.on)return;try{await this.F.updateDoc(this.F.doc(this.db,'universe',String(p.id)),{d:p.dn})}catch(e){console.warn(e)}},
+ async unpub(id){if(!this.on)return;try{await this.F.deleteDoc(this.F.doc(this.db,'universe',String(id)))}catch(e){console.warn(e)}},
+ async report(id){if(!this.on)return;try{await this.F.addDoc(this.F.collection(this.db,'reports'),{p:String(id).slice(0,39),u:this.uid})}catch(e){console.warn(e)}}};
+
+// ---------- Payment layer (gateway-ready). Test mode: no real money. ----------
+const PAY_CONFIG={mode:'test',gateway:'razorpay',key_id:'',createOrderUrl:'/api/create-order',verifyUrl:'/api/verify'};
+function newOrder(amount,desc){const o={id:'EXV'+Date.now().toString(36).toUpperCase(),desc,amount,status:'created',mode:PAY_CONFIG.mode,t:Date.now()};S.orders.push(o);save();B.put('orders',o.id,o);return o}
+function setStatus(o,s){o.status=s;save();B.put('orders',o.id,o)}
+function pay(amount,desc){return new Promise(async res=>{const o=newOrder(amount,desc);
+ if(PAY_CONFIG.mode==='live'){res(await livePay(o));return}
+ const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h3>Checkout</h3><p style="color:var(--mut);margin:4px 0">${esc(desc)}</p><div class="p">₹${amount}</div><small>Order ${o.id}<br>TEST MODE: no real money is charged</small><button class="btn" id="ok">Pay (test)</button><button class="btn alt" id="no">Cancel</button></div>`;
+ document.body.appendChild(m);
+ m.querySelector('#ok').onclick=()=>{setStatus(o,'paid_test');m.remove();res(true)};
+ m.querySelector('#no').onclick=()=>{setStatus(o,'cancelled');m.remove();res(false)}})}
+async function livePay(o){try{const r=await fetch(PAY_CONFIG.createOrderUrl,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({amount:o.amount,receipt:o.id,uid:B.uid})});if(!r.ok)throw 0;const d=await r.json();
+ return await new Promise(ok=>{new Razorpay({key:PAY_CONFIG.key_id,amount:o.amount*100,currency:'INR',order_id:d.order_id,name:'EXVERSE',description:o.desc,
+  handler:async resp=>{const v=await fetch(PAY_CONFIG.verifyUrl,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(resp)});setStatus(o,v.ok?'paid':'verify_failed');ok(v.ok)},
+  modal:{ondismiss:()=>{setStatus(o,'cancelled');ok(false)}}}).open()})}catch(e){setStatus(o,'error');toast('Payment unavailable');return false}}
+
+
+
+// ---------- Sound + haptics ----------
+let AC;function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(f1,f2,dur,type,vol,delay){const c=ac();if(!c)return;const t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02)}
+function noise(dur,vol,hp){const c=ac();if(!c)return;const n=c.sampleRate*dur,buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=buf;f.type='highpass';f.frequency.value=hp;g.gain.value=vol;s.connect(f).connect(g).connect(c.destination);s.start()}
+function sfx(k,big){const r=Math.random();
+ if(k==='roach'){noise(.12,.5,1800);tone(900+r*400,300,.14,'square',.08)}
+ if(k==='donkey'){tone(520+r*80,260,.22,'sawtooth',.12);tone(300,520,.25,'sawtooth',.1,.2)}
+ if(k==='toilet'){tone(150+r*40,55,.32,'sawtooth',.16);noise(.18,.25,300)}
+ if(big){noise(.35,.7,200);tone(220,40,.5,'sawtooth',.15)}}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+const VIB={roach:[25],donkey:[40,30,40],toilet:[70]};
+
+// ---------- Shop ----------
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.v).classList.add('on');render();scrollTo(0,0)});
+$('#items').innerHTML=ITEMS.map(i=>`<div class="card"><img src="${i.img}" alt="${i.n}" loading="lazy"><h3>${i.n}</h3><div class="p">₹${i.p}</div><small>Name it. Squeeze it later.</small><input type="text" maxlength="20" id="n_${i.k}" placeholder="Name it (stays private)"><button class="btn" data-k="${i.k}">Buy</button></div>`).join('');
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{const it=ITEMS.find(x=>x.k==b.dataset.k);const nm=$('#n_'+it.k).value.trim()||'Unnamed';
+ if(await pay(it.p,it.n+' "'+nm+'"')){const c={id:Date.now()+Math.floor(Math.random()*1e3),k:it.k,n:nm,c:0,cs:0,lt:0,t:Date.now()};S.pen.push(c);save();B.put('pen',c.id,c);$('#n_'+it.k).value='';toast(it.n+' added to My Pen')}});
+
+// ---------- Pen ----------
+const crushed=b=>b.cs&&Date.now()-b.cs<HEAL_MS;
+function heal(){let ch=0;S.pen.forEach(b=>{if(b.cs&&Date.now()-b.cs>=HEAL_MS){b.cs=0;b.c=0;ch=1;B.put('pen',b.id,b)}});if(ch){save();if($('#pen-s').classList.contains('on'))render()}}
+function bugHTML(b,i){const it=ITEMS.find(x=>x.k==b.k),cr=crushed(b),c=b.c||0;
+ const sx=1+c*.025,sy=1-c*.05;
+ const ribbon=cr&&b.k==='toilet'?`<div class="rib" style="font-size:${Math.min(9,46/Math.max(5,b.n.length))}cqw">${esc(b.n.toUpperCase().slice(0,20))}</div>`:'';
+ const left=cr?Math.max(0,Math.ceil((HEAL_MS-(Date.now()-b.cs))/1000)):0;
+ return `<div class="bug" data-i="${i}"><div class="stage" id="st${i}"><div class="bub" id="bb${i}"></div><img src="${cr?it.dead:it.img}" alt="" style="--sx:${cr?1:sx};--sy:${cr?1:sy};transform:scale(${cr?1:sx},${cr?1:sy})">${ribbon}</div>
+ <small class="nm">${esc(b.n)}</small>
+ ${cr?`<div class="state">Crushed. Heals in <span data-left="${i}">${left}</span>s</div>`:`<div class="meter"><i style="width:${Math.min(100,c/SQ_MAX*100)}%"></i></div>`}
+ <div class="row">${cr?`<button class="hot" data-rs="${i}">Restore</button>`:(c?`<button data-rs="${i}">Reset</button>`:'')}<button data-ce="${i}">Certificate</button></div></div>`}
+function render(){
+ heal();
+ $('#pen').innerHTML=S.pen.map(bugHTML).join('')||'<p class="note" style="grid-column:1/-1">Your pen is empty. Buy a creature in Shop.</p>';
+ document.querySelectorAll('[data-ce]').forEach(b=>b.onclick=e=>{e.stopPropagation();creatureCert(+b.dataset.ce)});
+ document.querySelectorAll('[data-rs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=S.pen[+b.dataset.rs];x.c=0;x.cs=0;save();B.put('pen',x.id,x);render();toast('All better')});
+ document.querySelectorAll('.bug').forEach(el=>el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;squeeze(+el.dataset.i)}));
+ $('#sq').textContent=S.pen.filter(crushed).length;$('#al').textContent=S.pen.filter(b=>!crushed(b)).length;
+ drawSky();drawPrev();drawMine();
+}
+function squeeze(i){const b=S.pen[i];if(!b||crushed(b))return;
+ if(Date.now()-(b.lt||0)>SQ_GAP)b.c=0;
+ b.c=(b.c||0)+1;b.lt=Date.now();const k=b.k;
+ const st=$('#st'+i),img=st.querySelector('img'),bb=$('#bb'+i);
+ img.style.setProperty('--sx',1+b.c*.025);img.style.setProperty('--sy',1-b.c*.05);img.classList.remove('hit');void img.offsetWidth;img.classList.add('hit');
+ bb.textContent=PLEAD[k][Math.min(b.c-1,7)];bb.classList.add('on');clearTimeout(bb.h);bb.h=setTimeout(()=>bb.classList.remove('on'),1400);
+ st.closest('.bug').querySelector('.meter i')&&(st.closest('.bug').querySelector('.meter i').style.width=Math.min(100,b.c/SQ_MAX*100)+'%');
+ if(b.c>=SQ_MAX){b.cs=Date.now();sfx(k,1);buzz([160,50,160,50,220]);save();B.put('pen',b.id,b);setTimeout(render,350);return}
+ sfx(k);buzz(VIB[k].map(v=>v+b.c*4));save();B.put('pen',b.id,b);
+ if(b.c===1||b.c%3===0)render_btns(i)}
+function render_btns(i){const row=document.querySelector(`.bug[data-i="${i}"] .row`);if(row&&!row.querySelector('[data-rs]')){const bt=document.createElement('button');bt.dataset.rs=i;bt.textContent='Reset';bt.onclick=e=>{e.stopPropagation();const x=S.pen[i];x.c=0;x.cs=0;save();B.put('pen',x.id,x);render()};row.prepend(bt)}}
+setInterval(()=>{heal();document.querySelectorAll('[data-left]').forEach(s=>{const b=S.pen[+s.dataset.left];if(b&&b.cs)s.textContent=Math.max(0,Math.ceil((HEAL_MS-(Date.now()-b.cs))/1000))})},1000);
+
+// ---------- Stars ----------
+const TIERS=[[1499,'#8fb8ff','#4a7bff'],[3000,'#c9a8ff','#8a5cff'],[7000,'#ffd98a','#ffb02e'],[15000,'#ffb0c8','#ff4f7b'],[40000,'#ffffff','#ffe9a8']];
+const tier=a=>{let t=TIERS[0];for(const x of TIERS)if(a>=x[0])t=x;return t};
+const size=a=>Math.round(9+Math.min(40,Math.log2(a/1499+1)*11));
+function starEl(a,s){const t=tier(a),z=s||size(a);return `width:${z}px;height:${z}px;background:radial-gradient(circle,#fff 0%,${t[1]} 35%,${t[2]}88 62%,transparent 72%);box-shadow:0 0 ${z}px ${z/3}px ${t[2]}66`}
+function drawPrev(){const a=Math.max(1499,+$('#pamt').value||1499);$('#prev').innerHTML=`<div class="star" style="left:50%;top:50%;${starEl(a)}"></div>`;}
+$('#pamt').oninput=drawPrev;
+function hash(s){let x=5381;String(s).split('').forEach(ch=>x=((x<<5)+x+ch.charCodeAt(0))>>>0);return x}
+function uni(){let L;if(B.on)L=B.universe.map(u=>({id:u.id,n:u.n,d:u.d,a:u.a,t:u.t,mine:S.planets.some(p=>String(p.id)==u.id)}));
+ else L=S.planets.map(p=>({id:p.id,n:p.bn,d:p.dn,a:p.a,t:p.t,mine:true}));
+ return L.filter(p=>!HID.includes(String(p.id))).sort((x,y)=>y.a-x.a)}
+function drawSky(){const sky=$('#sky');if(!sky)return;const L=uni(),W=sky.clientWidth||360,H=Math.max(520,110+L.length*92);
+ sky.style.height=H+'px';
+ sky.innerHTML='<div class="dust"></div>'+'<div class="rk" style="top:12px">THE TOP OF THE UNIVERSE</div>'+L.map((p,k)=>{const z=size(p.a),h=hash(p.id),x=12+(h%1000)/1000*76,y=70+k*92+((h>>10)%30);return `<button class="star" aria-label="Star ${k+1}" data-s="${p.id}" style="left:${x}%;top:${y}px;animation-delay:${(h%30)/10}s;${starEl(p.a,z)}"></button>`}).join('');
+ sky.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>openStar(String(el.dataset.s),uni()));
+ $('#emp').textContent=L.length?(B.on?'Bigger amounts sit higher. Scroll down for smaller stars. Tap a star for details.':'Offline mode: only stars bought on this phone appear. Tap a star for details.'):'The Universe is empty. Buy the first star.'}
+function openStar(id,L){const k=L.findIndex(p=>String(p.id)==id),p=L[k];if(!p)return;const sh=$('#sheet');
+ sh.innerHTML=`<button class="x" id="sx">&times;</button><h3>Star #${k+1}</h3><div class="kv"><span>Bought by</span><b>${esc(p.n)}</b></div><div class="kv"><span>Dedicated to</span><b>${esc(p.d)}</b></div><div class="kv"><span>Date</span><b>${dstr(p.t)}</b></div><div class="kv"><span>Amount</span><b>${fmt(p.a)}</b></div>
+ <button class="btn alt" id="rp">${p.mine?'Remove my star':'Report / remove'}</button>`;
+ sh.classList.add('on');$('#sx').onclick=()=>sh.classList.remove('on');
+ $('#rp').onclick=async()=>{if(p.mine){await B.unpub(p.id);S.planets=S.planets.filter(q=>String(q.id)!=id);if(B.on)B.del('planets',id);save();toast('Your star was removed')}else{await B.report(p.id);HID.push(id);localStorage.exvhid=JSON.stringify(HID);toast('Reported and hidden for you. Thank you.')}sh.classList.remove('on');drawSky();drawMine()}}
+document.addEventListener('click',e=>{const sh=$('#sheet');if(sh.classList.contains('on')&&!sh.contains(e.target)&&!e.target.closest('[data-s]'))sh.classList.remove('on')});
+$('#bn').value=S.nick||'';
+$('#buyp').onclick=async()=>{const a=Math.floor(+$('#pamt').value),bn=cap(nick($('#bn').value)),dn=cap(nick($('#dn').value));
+ if(bn.length<2)return toast('Your nickname needs 2 to 12 letters');if(dn.length<2)return toast('Dedicated-to nickname needs 2 to 12 letters');if(!(a>=1499))return toast('Minimum is ₹1499');if(a>10000000)return toast('Maximum is ₹1,00,00,000');
+ if(B.on&&S.planets.length>=5)return toast('Limit: 5 stars per account');
+ if(await pay(a,'Star for "'+dn+'"')){const p={id:Date.now(),bn,dn,a,t:Date.now()};S.nick=bn;S.planets.push(p);save();B.put('planets',p.id,p);await B.pub(p);toast('Your star is in the Universe');$('#dn').value='';document.querySelector('[data-v=wallS]').click()}};
+function drawMine(){const m=$('#mine');m.innerHTML=S.planets.length?'<label class="l" style="margin-top:16px">Your stars</label>'+S.planets.map(p=>`<div class="mine"><div><b>${esc(p.bn)} for ${esc(p.dn)}</b>${fmt(p.a)}</div><div class="row"><button data-c="${p.id}">Certificate</button><button data-r="${p.id}">Rename ₹500</button></div></div>`).join(''):'';
+ m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cert(S.planets.find(q=>String(q.id)==b.dataset.c)));
+ m.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const p=S.planets.find(q=>String(q.id)==b.dataset.r);const n=cap(nick(prompt('New dedicated-to nickname (letters only, 2 to 12)')||''));if(n.length<2)return toast('Needs 2 to 12 letters');if(await pay(500,'Rename star dedication')){p.dn=n;save();B.put('planets',p.id,p);await B.redo(p);drawSky();drawMine();toast('Renamed')}})}
+
+// ---------- Certificates ----------
+function frame(x,col){const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#fff4f8');g.addColorStop(.5,'#f2eeff');g.addColorStop(1,'#e6f6ff');x.fillStyle=g;x.fillRect(0,0,1080,1350);x.strokeStyle=col;x.lineWidth=10;x.strokeRect(40,40,1000,1270);x.lineWidth=2;x.strokeRect(62,62,956,1226);x.textAlign='center'}
+function wrap(x,t,cx,y,mw,lh){let l='';for(const a of t.split(' ')){const tt=l+a+' ';if(x.measureText(tt).width>mw&&l){x.fillText(l.trim(),cx,y);y+=lh;l=a+' '}else l=tt}x.fillText(l.trim(),cx,y)}
+function dl(c,name){const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=name+'.png';a.click();toast('Certificate saved')}
+function cert(p){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');frame(x,'#ff4f7b');
+ x.fillStyle='#0a0c24';x.fillRect(90,290,900,560);for(let i=0;i<70;i++){x.fillStyle='rgba(255,255,255,'+(.3+Math.random()*.6)+')';x.fillRect(90+Math.random()*900,290+Math.random()*560,2,2)}
+ const t=tier(p.a),r=Math.min(240,50+Math.log2(p.a/1499+1)*50),g=x.createRadialGradient(540,570,0,540,570,r*2);g.addColorStop(0,'#fff');g.addColorStop(.2,t[1]);g.addColorStop(.5,t[2]+'99');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(90,290,900,560);
+ x.fillStyle='#ff4f7b';x.font='bold 54px Georgia,serif';x.fillText('LOVE CERTIFICATE',540,170);
+ x.fillStyle='#6e6a8a';x.font='28px Georgia,serif';x.fillText('A star in the EXVERSE, shining forever',540,236);
+ x.fillStyle='#241f3d';x.font='bold 64px Georgia,serif';x.fillText(p.bn.toUpperCase(),540,940);
+ x.fillStyle='#ff4f7b';x.font='italic 36px Georgia,serif';x.fillText('dedicated to',540,990);
+ x.fillStyle='#241f3d';x.font='bold 64px Georgia,serif';x.fillText(p.dn.toUpperCase(),540,1060);
+ x.fillStyle='#7c5cff';x.font='34px Georgia,serif';x.fillText('Value paid: '+fmt(p.a)+'   |   '+dstr(p.t),540,1140);
+ x.fillStyle='#6e6a8a';x.font='24px Georgia,serif';x.fillText('EXVERSE. Just for fun. Not a real star.',540,1220);
+ x.fillStyle='#7c5cff';x.font='bold 26px Georgia,serif';x.fillText('DOOMSAGE',540,1262);dl(c,'exverse-love-certificate')}
+const DEF={roach:["I bought a cockroach, just like you, but better than you.","Same species as you. Mine at least keeps its promises.","You crawled out of my life. This one stays in a pen."],donkey:["I bought a donkey. It was smarter than your excuses.","This donkey carries more loyalty than you ever did.","A donkey with a name. You wish you had half its character."],toilet:["You belong where I put you. Flush complete.","I bought a toilet for you. Finally, you have a proper home.","Your name, my toilet. Perfect match."]};
+function creatureCert(i){const b=S.pen[i],it=ITEMS.find(q=>q.k==b.k);
+ const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card" style="text-align:left"><h3>Certificate for "${esc(b.n)}"</h3><small>Add your own line about what happened. Leave blank for a funny default. This certificate is yours to share.</small><textarea id="ln" rows="3" maxlength="160" placeholder="They ghosted me and..."></textarea><button class="btn" id="go">Make certificate</button><button class="btn alt" id="x">Cancel</button></div>`;
+ document.body.appendChild(m);m.querySelector('#x').onclick=()=>m.remove();
+ m.querySelector('#go').onclick=()=>{let line=m.querySelector('#ln').value.trim();m.remove();if(!line){const d=DEF[b.k];line=d[Math.floor(Math.random()*d.length)]}
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');frame(x,'#7c5cff');
+   x.fillStyle='#7c5cff';x.font='bold 48px Georgia,serif';x.fillText('CERTIFICATE OF REVENGE',540,170);
+   x.fillStyle='#6e6a8a';x.font='28px Georgia,serif';x.fillText('Officially owned, named and ready to be squeezed',540,232);
+   x.drawImage(img,240,270,600,600);
+   x.fillStyle='#ff4f7b';x.font='bold 38px Georgia,serif';x.fillText(it.n.toUpperCase(),540,925);
+   x.fillStyle='#241f3d';x.font='bold 74px Georgia,serif';x.fillText(b.n.toUpperCase().slice(0,16),540,1020);
+   x.fillStyle='#241f3d';x.font='italic 36px Georgia,serif';wrap(x,'"'+line+'"',540,1090,800,50);
+   x.fillStyle='#6e6a8a';x.font='24px Georgia,serif';x.fillText('EXVERSE. Just for fun. No real person involved.',540,1235);
+   x.fillStyle='#7c5cff';x.font='bold 24px Georgia,serif';x.fillText('DOOMSAGE',540,1272);dl(c,'exverse-revenge-certificate')};img.src=it.img}}
+$('#wal').textContent=PAY_CONFIG.mode==='test'?'Test mode: no real payment':'Secure checkout';
+window.__exv={S,render,B,cert,creatureCert,squeeze};
+render();drawPrev();B.init().then(()=>{render()});
+</script></body></html>
