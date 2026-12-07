@@ -1,4 +1,1 @@
-// Paste the Firebase web config here to switch on the shared backend (Firestore + Anonymous Auth).
-// Leave empty to run in single-device mode (data stays in this browser).
-window.EXV_FIREBASE = null;
-// Example: window.EXV_FIREBASE = {apiKey:"...",authDomain:"...",projectId:"...",appId:"..."};
+window.EXV_FIREBASE={apiKey:"AIzaSyBWT0zlRqQEaFpW4nqHXZMcmMx_eY6Uo0s",authDomain:"exverse-app.firebaseapp.com",projectId:"exverse-app",storageBucket:"exverse-app.firebasestorage.app",messagingSenderId:"976409414025",appId:"1:976409414025:web:98e3420433f2f268d27958"};
