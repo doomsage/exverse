@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Private: only the signed-in owner can read or write their own data.
+    match /users/{uid}/{col}/{doc} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.size() < 4000;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    // Public Universe: read by anyone. Only initials (letters and dots), no free text.
+    match /universe/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['i','a','s','uid','t'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.i is string && request.resource.data.i.matches('^[A-Z](\\.[A-Z]){0,5}\\.?$')
+        && request.resource.data.a is int && request.resource.data.a >= 1499 && request.resource.data.a <= 10000000
+        && request.resource.data.s is int && request.resource.data.s >= 0 && request.resource.data.s < 100
+        && request.resource.data.t == request.time;
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['i'])
+        && request.resource.data.i.matches('^[A-Z](\\.[A-Z]){0,5}\\.?$');
+      allow delete: if false;
+    }
+  }
+}
