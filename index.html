@@ -261,7 +261,7 @@ document.addEventListener('click',e=>{const sh=$('#sheet');if(sh.classList.conta
 $('#bn').value=S.nick||'';
 $('#buyp').onclick=async()=>{const a=Math.floor(+$('#pamt').value),bn=cap(nick($('#bn').value)),dn=cap(nick($('#dn').value));
  if(bn.length<2)return toast('Your nickname needs 2 to 12 letters');if(dn.length<2)return toast('Dedicated-to nickname needs 2 to 12 letters');if(!(a>=1499))return toast('Minimum is ₹1499');if(a>10000000)return toast('Maximum is ₹1,00,00,000');
- if(B.on&&S.planets.length>=5)return toast('Limit: 5 stars per account');
+ if(B.on&&S.planets.filter(p=>!p.test).length>=5)return toast('Limit: 5 stars per account');
  if(await pay(a,'Star for "'+dn+'"')){const p={id:Date.now(),bn,dn,a,t:Date.now(),test:PAY_CONFIG.mode!=='live'};S.nick=bn;S.planets.push(p);save();B.put('planets',p.id,p);if(!p.test)await B.pub(p);toast(p.test?'Preview star added. Only you can see it in test mode':'Your star is in the Universe');$('#dn').value='';document.querySelector('[data-v=wallS]').click()}};
 function drawMine(){const m=$('#mine');m.innerHTML=S.planets.length?'<label class="l" style="margin-top:16px">Your stars</label>'+S.planets.map(p=>`<div class="mine"><div><b>${esc(p.bn)} for ${esc(p.dn)}</b>${fmt(p.a)}</div><div class="row"><button data-c="${p.id}">Certificate</button><button data-r="${p.id}">Rename ₹500</button></div></div>`).join(''):'';
  m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cert(S.planets.find(q=>String(q.id)==b.dataset.c)));
