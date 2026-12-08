@@ -41,7 +41,7 @@ label.l{display:block;text-align:left;font-size:12px;font-weight:800;color:var(-
 .row button.hot{background:var(--b);color:#fff}
 .state{font-size:11px;color:var(--mut);margin-top:4px}
 .stat{text-align:center;color:var(--mut);margin:6px 0 14px}.stat b{color:var(--a)}
-#prev{width:100%;height:150px;border-radius:18px;background:#05060f;position:relative;overflow:hidden;margin-bottom:8px}
+#prevx{width:100%;height:150px;border-radius:18px;background:#05060f;position:relative;overflow:hidden;margin-bottom:8px}
 .star{position:absolute;border-radius:50%;border:0;padding:0;transform:translate(-50%,-50%);animation:tw 3s infinite ease-in-out}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.75}}
 #sky{position:relative;border-radius:22px;overflow:hidden;background:#02030a;box-shadow:0 14px 40px #0a0c2455;min-height:60vh}
@@ -54,13 +54,35 @@ label.l{display:block;text-align:left;font-size:12px;font-weight:800;color:var(-
 .sheet .x{position:absolute;right:14px;top:12px;background:none;border:0;color:#9aa0cc;font-size:26px}
 canvas{max-width:100%}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 14px}footer a{color:var(--b);text-decoration:none;letter-spacing:3px;font-weight:800}
+.card,.mine,.bug{transition:transform .15s,box-shadow .2s}.card:active,.bug:active{transform:scale(.985)}.btn:active{transform:scale(.97)}section.on{animation:fi .3s}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.star{cursor:pointer}.star:active{filter:brightness(1.4)}
 .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-weight:700;z-index:60;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}
 .toast.on{opacity:1}
 .modal{position:fixed;inset:0;background:#241f3d99;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal .card{max-width:340px;width:100%}
 .mine{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:8px;font-size:13px;gap:6px}
 .mine b{display:block}.mine .row{margin:0}.mine .row button{padding:8px 10px;flex:none}
-</style></head><body>
+
+#sky{background:#02030a;min-height:560px}
+#sky .nb,#sky .ly,#sky .topg{position:absolute;left:0;right:0;pointer-events:none}
+#sky .nb{inset:-35% 0;background:radial-gradient(40% 14% at 25% 12%,#5b2bd655,transparent),radial-gradient(45% 12% at 80% 28%,#ff4f7b40,transparent),radial-gradient(50% 14% at 30% 52%,#2b6bff40,transparent),radial-gradient(40% 12% at 78% 72%,#a02bd640,transparent),radial-gradient(50% 14% at 35% 90%,#1fa5c030,transparent)}
+#sky .ly{inset:-35% 0;background-size:var(--s) var(--s);animation:drift linear infinite;will-change:transform}
+@keyframes drift{to{background-position:512px 0}}
+#sky .topg{top:0;height:240px;background:linear-gradient(180deg,#6a4cff44,transparent)}
+#sky .rk{position:absolute;left:0;right:0;top:14px;text-align:center;color:#8c93c8;font-size:10px;letter-spacing:4px;font-weight:700}
+#sky .sh{position:absolute;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(28deg);opacity:0;animation:shoot 8s linear infinite;border-radius:2px}
+@keyframes shoot{0%{opacity:0;translate:0 0}2%{opacity:1}9%{opacity:0;translate:300px 160px}100%{opacity:0;translate:300px 160px}}
+.st{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;display:block;animation:tw 3.4s infinite ease-in-out}
+.st i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;display:block}
+.st.big::before,.st.big::after{content:'';position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,#fffd,transparent);transform:translate(-50%,-50%);width:260%;height:2px;pointer-events:none}
+.st.big::after{transform:translate(-50%,-50%) rotate(90deg)}
+.st:active{filter:brightness(1.5)}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.78}}
+#prev{height:170px;background:radial-gradient(60% 80% at 50% 40%,#2a1b6a,#05060f)}
+#prev .pl{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#aab0e0;font-size:11px;letter-spacing:3px;text-transform:uppercase;border:0;background:none;padding:0}
+.sheet{background:linear-gradient(180deg,#14183a,#0a0c20);border-top:1px solid #ffffff22}
+.sheet .orb{height:92px;position:relative;margin:-6px 0 6px}
+.sheet h3{text-align:center}
+.st .lb{position:absolute;left:50%;transform:translateX(-50%);font:700 9px system-ui;color:#aab0e0;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #000}</style></head><body>
 <header><h1>EXVERSE</h1><p>Buy it. Keep it. Crush it. Flex the star.</p><div class="tag" id="wal"></div></header>
 
 <section id="shop" class="on">
@@ -84,12 +106,12 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 14px}foote
   <small style="color:var(--mut)">Minimum ₹1499. The bigger the amount, the bigger and higher your star.</small>
   <button class="btn" id="buyp">Buy star</button>
  </div>
- <p class="note">Your star goes into the public Universe. Only your nickname, the dedicated-to nickname, the date and the amount are shown. Use nicknames, never real full names. Anyone can report a star.</p>
+ <p class="note">While payments are in test mode your star is a private preview that only you can see. Once payments go live it will be published to the public Universe. Only your nickname, the dedicated-to nickname, the date and the amount are shown. Use nicknames, never real full names. Anyone can report a star.</p>
  <div id="mine"></div>
 </section>
 <section id="wallS"><div id="sky"></div><p class="note" id="emp"></p></section>
 
-<footer>For fun only. Digital items, no real person is involved. Built by <a href="https://doomsage.in">DOOMSAGE</a></footer>
+<footer><a href="legal.html#terms" style="letter-spacing:0;font-weight:700">Terms</a> &middot; <a href="legal.html#privacy" style="letter-spacing:0;font-weight:700">Privacy</a> &middot; <a href="legal.html#refund" style="letter-spacing:0;font-weight:700">Refunds</a> &middot; <a href="legal.html#contact" style="letter-spacing:0;font-weight:700">Contact</a><br><br>For fun only. Digital items, no real person is involved. Built by <a href="https://doomsage.in">DOOMSAGE</a></footer>
 <nav><button data-v="shop" class="on">Shop</button><button data-v="pen-s">My Pen</button><button data-v="planet">Star</button><button data-v="wallS">Universe</button></nav>
 <div class="toast" id="toast"></div>
 <div class="sheet" id="sheet"></div>
@@ -207,30 +229,40 @@ setInterval(()=>{heal();document.querySelectorAll('[data-left]').forEach(s=>{con
 // ---------- Stars ----------
 const TIERS=[[1499,'#8fb8ff','#4a7bff'],[3000,'#c9a8ff','#8a5cff'],[7000,'#ffd98a','#ffb02e'],[15000,'#ffb0c8','#ff4f7b'],[40000,'#ffffff','#ffe9a8']];
 const tier=a=>{let t=TIERS[0];for(const x of TIERS)if(a>=x[0])t=x;return t};
-const size=a=>Math.round(9+Math.min(40,Math.log2(a/1499+1)*11));
-function starEl(a,s){const t=tier(a),z=s||size(a);return `width:${z}px;height:${z}px;background:radial-gradient(circle,#fff 0%,${t[1]} 35%,${t[2]}88 62%,transparent 72%);box-shadow:0 0 ${z}px ${z/3}px ${t[2]}66`}
-function drawPrev(){const a=Math.max(1499,+$('#pamt').value||1499);$('#prev').innerHTML=`<div class="star" style="left:50%;top:50%;${starEl(a)}"></div>`;}
+const size=a=>Math.round(Math.min(150,10+1.2*Math.pow(Math.max(0,a-1499),.4)));
+const CLS=a=>a>=100000?'Supernova':a>=40000?'Blazing':a>=15000?'Radiant':a>=7000?'Bright':a>=3000?'Glow':'Spark';
+function starEl(a,z){const t=tier(a);return `width:${z}px;height:${z}px;background:radial-gradient(circle,#fff 0%,#fff 18%,${t[1]} 38%,${t[2]}aa 62%,transparent 72%);box-shadow:0 0 ${z*.9}px ${z*.35}px ${t[2]}77,0 0 ${z*2.4}px ${z*.6}px ${t[2]}33`}
+function starHTML(a,z,tag,attrs,extra){const w=Math.max(z,30);return `<${tag} class="st${z>=38?' big':''}" ${attrs} style="width:${w}px;height:${w}px;${extra||''}"><i style="${starEl(a,z)}"></i>${tag==='button'?`<b class="lb" style="top:${w/2+z/2+4}px">${fmt(a)}</b>`:''}</${tag}>`}
+function drawPrev(){const a=Math.max(1499,+$('#pamt').value||1499),z=Math.min(size(a),110);$('#prev').innerHTML=`<div class="dustp"></div>`+starHTML(a,z,'div','',"left:50%;top:50%")+`<div class="pl">${CLS(a)}</div>`}
 $('#pamt').oninput=drawPrev;
 function hash(s){let x=5381;String(s).split('').forEach(ch=>x=((x<<5)+x+ch.charCodeAt(0))>>>0);return x}
-function uni(){let L;if(B.on)L=B.universe.map(u=>({id:u.id,n:u.n,d:u.d,a:u.a,t:u.t,mine:S.planets.some(p=>String(p.id)==u.id)}));
- else L=S.planets.map(p=>({id:p.id,n:p.bn,d:p.dn,a:p.a,t:p.t,mine:true}));
+const DEMO=[['Starlight','Ghost',100000,28],['Moonbeam','Gremlin',25000,21],['Nova','Snake',9000,15],['Comet','Villain',3499,9],['Pixie','Clown',1499,4]].map((x,k)=>({id:'demo'+k,n:x[0],d:x[1],a:x[2],t:Date.now()-x[3]*864e5,demo:true}));
+function uni(){let L=[];if(B.on){L=B.universe.map(u=>({id:u.id,n:u.n,d:u.d,a:u.a,t:u.t,mine:S.planets.some(p=>String(p.id)==u.id)}));
+  S.planets.filter(p=>p.test).forEach(p=>L.push({id:p.id,n:p.bn,d:p.dn,a:p.a,t:p.t,mine:true,test:true}))}
+ else L=S.planets.map(p=>({id:p.id,n:p.bn,d:p.dn,a:p.a,t:p.t,mine:true,test:p.test}));
+ if(L.filter(p=>!p.test).length<6)L=L.concat(DEMO);
  return L.filter(p=>!HID.includes(String(p.id))).sort((x,y)=>y.a-x.a)}
-function drawSky(){const sky=$('#sky');if(!sky)return;const L=uni(),W=sky.clientWidth||360,H=Math.max(520,110+L.length*92);
- sky.style.height=H+'px';
- sky.innerHTML='<div class="dust"></div>'+'<div class="rk" style="top:12px">THE TOP OF THE UNIVERSE</div>'+L.map((p,k)=>{const z=size(p.a),h=hash(p.id),x=12+(h%1000)/1000*76,y=70+k*92+((h>>10)%30);return `<button class="star" aria-label="Star ${k+1}" data-s="${p.id}" style="left:${x}%;top:${y}px;animation-delay:${(h%30)/10}s;${starEl(p.a,z)}"></button>`}).join('');
+let TILES=null;
+function tiles(){if(TILES)return TILES;const mk=(n,rmin,rmax,sz)=>{const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');for(let i=0;i<n;i++){const r=rmin+Math.random()*(rmax-rmin),px=Math.random()*sz,py=Math.random()*sz,col=['#ffffff','#cfe0ff','#ffe9c9','#e8d6ff'][i%4];const g=x.createRadialGradient(px,py,0,px,py,r*3);g.addColorStop(0,col);g.addColorStop(.3,col+'99');g.addColorStop(1,'#0000');x.fillStyle=g;x.beginPath();x.arc(px,py,r*3,0,7);x.fill()}return 'url('+c.toDataURL()+')'};TILES=[mk(90,.5,.9,512),mk(45,.8,1.4,512),mk(18,1.2,2.1,512)];return TILES}
+function drawSky(){const sky=$('#sky');if(!sky)return;const L=uni(),T=tiles();let y=110;const pos=L.map((p,k)=>{const z=size(p.a),h=hash(p.id);y+=(k?(size(L[k-1].a)/2+z/2):0)+34+(h%22);const x=14+((h>>4)%1000)/1000*72;return{p,z,h,x,y:y}});
+ const H=Math.max(560,y+140);sky.style.height=H+'px';
+ sky.innerHTML=`<div class="nb"></div><div class="ly" style="background-image:${T[0]};--s:512px;animation-duration:260s"></div><div class="ly" style="background-image:${T[1]};--s:512px;animation-duration:170s"></div><div class="ly" style="background-image:${T[2]};--s:512px;animation-duration:110s"></div><div class="topg"></div><div class="rk">THE TOP OF THE UNIVERSE</div><div class="sh" style="top:6%;left:10%;animation-duration:7s"></div><div class="sh" style="top:26%;left:45%;animation-duration:9s;animation-delay:2.5s"></div><div class="sh" style="top:60%;left:20%;animation-duration:11s;animation-delay:5s"></div>`+pos.map(o=>starHTML(o.p.a,o.z,'button',`data-s="${o.p.id}" aria-label="Star"`,`left:${o.x}%;top:${o.y}px;animation-delay:-${(o.h%30)/10}s`)).join('')+`<div class="rk" style="top:auto;bottom:12px">SMALLER STARS DRIFT HERE</div>`;
  sky.querySelectorAll('[data-s]').forEach(el=>el.onclick=()=>openStar(String(el.dataset.s),uni()));
- $('#emp').textContent=L.length?(B.on?'Bigger amounts sit higher. Scroll down for smaller stars. Tap a star for details.':'Offline mode: only stars bought on this phone appear. Tap a star for details.'):'The Universe is empty. Buy the first star.'}
+ parallax();
+ $('#emp').textContent='Bigger amounts shine bigger and sit higher. Scroll down for smaller stars. Tap a star for details. Stars marked DEMO are samples.'}
+function parallax(){const sky=$('#sky');if(!sky||!sky.offsetParent)return;const t=-sky.getBoundingClientRect().top,ls=sky.querySelectorAll('.ly,.nb'),f=[.05,.08,.16,.3];ls.forEach((l,i)=>l.style.transform=`translate3d(0,${t*f[i]}px,0)`)}
+addEventListener('scroll',parallax,{passive:true});
 function openStar(id,L){const k=L.findIndex(p=>String(p.id)==id),p=L[k];if(!p)return;const sh=$('#sheet');
- sh.innerHTML=`<button class="x" id="sx">&times;</button><h3>Star #${k+1}</h3><div class="kv"><span>Bought by</span><b>${esc(p.n)}</b></div><div class="kv"><span>Dedicated to</span><b>${esc(p.d)}</b></div><div class="kv"><span>Date</span><b>${dstr(p.t)}</b></div><div class="kv"><span>Amount</span><b>${fmt(p.a)}</b></div>
- <button class="btn alt" id="rp">${p.mine?'Remove my star':'Report / remove'}</button>`;
+ sh.innerHTML=`<div class="orb">${starHTML(p.a,Math.min(size(p.a),84),'div','','position:relative;margin:0 auto')}</div><button class="x" id="sx">&times;</button><h3>Star #${k+1}${p.demo?' <span style="font-size:11px;background:#7c5cff;border-radius:8px;padding:3px 8px;vertical-align:middle">DEMO</span>':''}${p.test?' <span style="font-size:11px;background:#ff4f7b;border-radius:8px;padding:3px 8px;vertical-align:middle">TEST, ONLY YOU</span>':''}</h3><div class="kv"><span>Bought by</span><b>${esc(p.n)}</b></div><div class="kv"><span>Dedicated to</span><b>${esc(p.d)}</b></div><div class="kv"><span>Date</span><b>${dstr(p.t)}</b></div><div class="kv"><span>Class</span><b>${CLS(p.a)}</b></div><div class="kv"><span>Amount</span><b>${fmt(p.a)}</b></div>
+ ${p.demo?'<p style="color:#9aa0cc;font-size:12px">Demo star shown to fill the sky until real stars arrive.</p>':`<button class="btn alt" id="rp">${p.mine?'Remove my star':'Report / remove'}</button>`}`;
  sh.classList.add('on');$('#sx').onclick=()=>sh.classList.remove('on');
- $('#rp').onclick=async()=>{if(p.mine){await B.unpub(p.id);S.planets=S.planets.filter(q=>String(q.id)!=id);if(B.on)B.del('planets',id);save();toast('Your star was removed')}else{await B.report(p.id);HID.push(id);localStorage.exvhid=JSON.stringify(HID);toast('Reported and hidden for you. Thank you.')}sh.classList.remove('on');drawSky();drawMine()}}
+ if($('#rp'))$('#rp').onclick=async()=>{if(p.mine){await B.unpub(p.id);S.planets=S.planets.filter(q=>String(q.id)!=id);if(B.on)B.del('planets',id);save();toast('Your star was removed')}else{await B.report(p.id);HID.push(id);localStorage.exvhid=JSON.stringify(HID);toast('Reported and hidden for you. Thank you.')}sh.classList.remove('on');drawSky();drawMine()}}
 document.addEventListener('click',e=>{const sh=$('#sheet');if(sh.classList.contains('on')&&!sh.contains(e.target)&&!e.target.closest('[data-s]'))sh.classList.remove('on')});
 $('#bn').value=S.nick||'';
 $('#buyp').onclick=async()=>{const a=Math.floor(+$('#pamt').value),bn=cap(nick($('#bn').value)),dn=cap(nick($('#dn').value));
  if(bn.length<2)return toast('Your nickname needs 2 to 12 letters');if(dn.length<2)return toast('Dedicated-to nickname needs 2 to 12 letters');if(!(a>=1499))return toast('Minimum is ₹1499');if(a>10000000)return toast('Maximum is ₹1,00,00,000');
  if(B.on&&S.planets.length>=5)return toast('Limit: 5 stars per account');
- if(await pay(a,'Star for "'+dn+'"')){const p={id:Date.now(),bn,dn,a,t:Date.now()};S.nick=bn;S.planets.push(p);save();B.put('planets',p.id,p);await B.pub(p);toast('Your star is in the Universe');$('#dn').value='';document.querySelector('[data-v=wallS]').click()}};
+ if(await pay(a,'Star for "'+dn+'"')){const p={id:Date.now(),bn,dn,a,t:Date.now(),test:PAY_CONFIG.mode!=='live'};S.nick=bn;S.planets.push(p);save();B.put('planets',p.id,p);if(!p.test)await B.pub(p);toast(p.test?'Preview star added. Only you can see it in test mode':'Your star is in the Universe');$('#dn').value='';document.querySelector('[data-v=wallS]').click()}};
 function drawMine(){const m=$('#mine');m.innerHTML=S.planets.length?'<label class="l" style="margin-top:16px">Your stars</label>'+S.planets.map(p=>`<div class="mine"><div><b>${esc(p.bn)} for ${esc(p.dn)}</b>${fmt(p.a)}</div><div class="row"><button data-c="${p.id}">Certificate</button><button data-r="${p.id}">Rename ₹500</button></div></div>`).join(''):'';
  m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cert(S.planets.find(q=>String(q.id)==b.dataset.c)));
  m.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const p=S.planets.find(q=>String(q.id)==b.dataset.r);const n=cap(nick(prompt('New dedicated-to nickname (letters only, 2 to 12)')||''));if(n.length<2)return toast('Needs 2 to 12 letters');if(await pay(500,'Rename star dedication')){p.dn=n;save();B.put('planets',p.id,p);await B.redo(p);drawSky();drawMine();toast('Renamed')}})}
